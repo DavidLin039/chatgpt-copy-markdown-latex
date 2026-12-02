@@ -32,7 +32,10 @@
     badge.id = 'gpt-latex-copy-v030';
     badge.textContent = '公式复制 v0.3 已启动 · 点击手动复制选区';
     Object.assign(badge.style, {
-      position: 'fixed', right: '16px', bottom: '85px',
+      position: 'fixed',
+      top: '36%',
+      right: '28px',
+      display: 'none',
       maxWidth: 'min(430px, 85vw)', padding: '10px 12px',
       color: '#fff', background: '#15803d', border: 'none', borderRadius: '8px',
       font: '13px/1.5 system-ui,sans-serif', cursor: 'pointer',
@@ -49,7 +52,48 @@
         message('手动写入失败：' + error.message, '#b91c1c');
       }
     });
+
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.id = 'gpt-latex-copy-v030-toggle';
+    toggle.textContent = '‹';
+    toggle.title = '公式复制';
+    toggle.setAttribute('aria-label', '公式复制');
+    toggle.setAttribute('aria-controls', badge.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    Object.assign(toggle.style, {
+      position: 'fixed',
+      top: '36%',
+      right: '0',
+      display: 'grid',
+      placeItems: 'center',
+      width: '24px',
+      height: '42px',
+      padding: '0',
+      color: '#fff',
+      background: '#404040',
+      border: 'none',
+      borderRadius: '8px 0 0 8px',
+      font: '20px/1 system-ui,sans-serif',
+      cursor: 'pointer',
+      zIndex: '2147483647'
+    });
+    toggle.addEventListener('mousedown', event => {
+      event.preventDefault(); // Retain text selection when opening the panel.
+    });
+    toggle.addEventListener('click', () => {
+      if (toggle.getAttribute('aria-expanded') === 'true') {
+        badge.style.display = 'none';
+        toggle.textContent = '‹';
+        toggle.setAttribute('aria-expanded', 'false');
+      } else {
+        badge.style.display = 'block';
+        toggle.textContent = '›';
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
     document.body.appendChild(badge);
+    document.body.appendChild(toggle);
   }
 
   if (document.readyState === 'loading') {
